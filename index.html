@@ -36,7 +36,7 @@
   if(l!=='kk')document.title=l==='ru'?'Генетика: виртуальная лаборатория':'Genetics: virtual laboratory';
   var d=l==='kk'?'':'i18n/'+l+'/',s='';
   ['lab.js','express.js','karyotype.js','pcr.js','pedigree.js','fish.js','biochem.js'].forEach(function(f){s+='<script src="'+d+f+'"><\/script>'});
-  s+='<script>LAB.start()<\/script><script src="'+d+'video.js"><\/script><script src="lang.js"><\/script>';
+  s+='<script src="anim.js"><\/script><script>LAB.start()<\/script><script src="'+d+'video.js"><\/script><script src="lang.js"><\/script>';
   document.write(s);
 })();
 </script>

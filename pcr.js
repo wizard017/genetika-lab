@@ -138,13 +138,14 @@ function openGel(){
    <div id="interp" hidden><h3 style="margin-top:16px">${cs.q}</h3><div class="row" id="opts">${cs.opts.map((o,i)=>`<button class="btn" data-o="${i}">${o}</button>`).join('')}</div><div class="fb" id="gfb" hidden></div></div>`);
   $('#close').onclick=L.closeModal;
   const lanes=(phase,t)=>{
-    let out=`<rect x="20" y="20" width="560" height="320" rx="8" fill="${phase==='uv'?'#07060c':'rgba(170,200,230,.35)'}"/><text x="26" y="16" font-size="12" fill="#ccc">− катод</text><text x="574" y="356" text-anchor="end" font-size="12" fill="#ff8a8a">+ анод</text>`;
+    let out=`<rect x="20" y="20" width="560" height="320" rx="8" fill="rgba(170,200,230,.35)"/>${phase==='uv'?'<rect class="uvbg" x="20" y="20" width="560" height="320" rx="8" fill="#07060c"/>':''}<text x="26" y="16" font-size="12" fill="#ccc">− катод</text><text x="574" y="356" text-anchor="end" font-size="12" fill="#ff8a8a">+ анод</text>`;
     g.wells.forEach((w,i)=>{const x=80+i*105;out+=`<rect class="well" data-w="${i}" x="${x-26}" y="34" width="52" height="16" rx="2" fill="${w?'#2a3c8f':'#0d1524'}" stroke="${g.pick?'#ffd166':'none'}" style="cursor:pointer"/><text x="${x}" y="68" text-anchor="middle" font-size="11" fill="${phase==='uv'?'#888':'#223'}">${w?{marker:'Маркер',patient:'Пациент',neg:'Бақылау'}[w]:i+1}</text>`;
       if(!w||!phase)return;
-      if(phase==='run'){out+=`<rect x="${x-24}" y="${50+t*250}" width="48" height="6" fill="#3a56d4" opacity=".8"/>`;return}
+      if(phase==='run'){if(w==='marker')for(let bp=100;bp<=1000;bp+=100)out+=`<rect x="${x-24}" y="${(47+(Y(bp)-47)*t).toFixed(1)}" width="48" height="4" rx="2" fill="#fff" opacity="${(Math.min(1,t*5)*(bp===500?.6:.38)).toFixed(2)}"/>`;out+=`<rect x="${x-24}" y="${50+t*250}" width="48" height="6" fill="#3a56d4" opacity=".8"/>`;return}
       const band=(bp,o,h=7)=>`<rect x="${x-24}" y="${Y(bp)}" width="48" height="${h}" rx="2" fill="#ffb36b" opacity="${o}" filter="url(#glow)"/>`;
-      if(w==='marker')for(let bp=100;bp<=1000;bp+=100)out+=band(bp,bp===500?.95:.65)+(phase==='uv'?`<text x="${x-30}" y="${Y(bp)+7}" text-anchor="end" font-size="10" fill="#888">${bp}</text>`:'');
+      out+='<g class="uvb">';if(w==='marker')for(let bp=100;bp<=1000;bp+=100)out+=band(bp,bp===500?.95:.65)+(phase==='uv'?`<text x="${x-30}" y="${Y(bp)+7}" text-anchor="end" font-size="10" fill="#888">${bp}</text>`:'');
       if(w==='patient'&&s.res.q){out+=band(500,s.res.q);if(cs.has)out+=band(cs.tsize,s.res.q);if(s.res.extra)out+=band(170,.45)+band(720,.35);if(s.res.smear)out+=`<rect x="${x-24}" y="${Y(900)}" width="48" height="${Y(120)-Y(900)}" fill="#ffb36b" opacity=".12"/>`}
+      out+='</g>';
     });
     return `<defs><filter id="glow"><feGaussianBlur stdDeviation="1.6"/></filter></defs>`+out;
   };
@@ -158,7 +159,7 @@ function openGel(){
     g.pol=1;$$('#pol .btn').forEach(x=>{x.disabled=true;if(x===b)x.classList.add('good')});
     $('#gmsg').textContent='Дұрыс: молекулалар катодтан анодқа қарай жылжиды, ұсақ фрагменттер жылдамырақ жүреді.';
     $('#cur').disabled=!['marker','patient','neg'].every(x=>g.wells.includes(x))};
-  $('#cur').onclick=()=>{g.ran=1;$('#cur').disabled=true;s.k=5;M.render();let t=0;const gen=L.gen,iv=setInterval(()=>{if(gen!==L.gen)return clearInterval(iv);t+=.04;draw('run',Math.min(t,1));if(t>=1){clearInterval(iv);s.k=6;M.render();$('#uv').disabled=false;$('#gmsg').textContent='Электрофорез аяқталды (120 вольт, 30 минут, уақыт жеделдетілген).'}},60)};
+  $('#cur').onclick=()=>{g.ran=1;$('#cur').disabled=true;s.k=5;M.render();$('#gmsg').textContent='Ақшыл жолақтар маркердің ажырауын сызба түрінде көрсетеді. Нақты гельде олар тек ультракүлгін жарықта көрінеді.';const gen=L.gen;L.tween(3600,t=>{if(gen!==L.gen)return false;draw('run',t)},()=>{s.k=6;M.render();$('#uv').disabled=false;$('#gmsg').textContent='Электрофорез аяқталды (120 вольт, 30 минут, уақыт жеделдетілген).'})};
   $('#uv').onclick=()=>{draw('uv');$('#uv').disabled=true;$('#interp').hidden=false;$('#gmsg').textContent='Жолақтардың орнын маркермен салыстырыңыз. Ішкі бақылау жолағы 500 жұп негіз деңгейінде болуы керек.'};
   $('#opts').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;
     const right=s.res.q?cs.ok:2,ok=+b.dataset.o===right,f=$('#gfb');f.hidden=false;
