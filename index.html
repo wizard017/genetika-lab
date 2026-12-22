@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Генетика: виртуалды зертхана</title>
-<meta name="claude:search" content="Медициналық генетиканың виртуалды зертханасы: алты модульде экспресс-әдіс, кариотиптеу, ПТР, FISH, биохимиялық және генеалогиялық әдістерді құралдарды сүйреп өз қолыңызбен орындайсыз. Әр модульде қазақша субтитрлі, мәтіні бар қысқа түсіндірме видео бар. Интерфейсті қазақ, орыс және ағылшын тілдеріне ауыстыруға болады (Kazakh, Russian, English). Қараңғы, фотографиялық зертхана стилінде.">
+<meta name="claude:search" content="Медициналық генетиканың виртуалды зертханасы: алты модульде экспресс-әдіс, кариотиптеу, ПТР, FISH, биохимиялық және генеалогиялық әдістерді құралдарды сүйреп өз қолыңызбен орындайсыз. Әр модульде қазақша субтитрлі, мәтіні бар қысқа түсіндірме видео бар. Білімді тексеру үшін тест, уақыты шектелген бақылау емтиханы, 11 клиникалық есеп және үш тілдегі терминдер сөздігі бар. Интерфейсті қазақ, орыс және ағылшын тілдеріне ауыстыруға болады (Kazakh, Russian, English). Қараңғы, фотографиялық зертхана стилінде.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="lab.css">
 <link rel="stylesheet" href="video.css">
+<link rel="stylesheet" href="learn.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -36,7 +37,7 @@
   if(l!=='kk')document.title=l==='ru'?'Генетика: виртуальная лаборатория':'Genetics: virtual laboratory';
   var d=l==='kk'?'':'i18n/'+l+'/',s='';
   ['lab.js','express.js','karyotype.js','pcr.js','pedigree.js','fish.js','biochem.js'].forEach(function(f){s+='<script src="'+d+f+'"><\/script>'});
-  s+='<script>LAB.start()<\/script><script src="'+d+'video.js"><\/script><script src="lang.js"><\/script>';
+  s+='<script src="learn-data.js"><\/script><script src="learn.js"><\/script><script>LAB.start()<\/script><script src="'+d+'video.js"><\/script><script src="lang.js"><\/script>';
   document.write(s);
 })();
 </script>
