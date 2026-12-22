@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Генетика: виртуалды зертхана</title>
+<meta name="claude:search" content="Медициналық генетиканың виртуалды зертханасы: алты модульде экспресс-әдіс, кариотиптеу, ПТР, FISH, биохимиялық және генеалогиялық әдістерді құралдарды сүйреп өз қолыңызбен орындайсыз. Әр модульде қазақша субтитрлі, мәтіні бар қысқа түсіндірме видео бар. Интерфейсті қазақ, орыс және ағылшын тілдеріне ауыстыруға болады (Kazakh, Russian, English). Қараңғы, фотографиялық зертхана стилінде.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="video.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGlass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".35" stop-color="#fff" stop-opacity=".06"/><stop offset=".8" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
+<linearGradient id="gWhite" x1="0" x2="1"><stop offset="0" stop-color="#cfd4dc"/><stop offset=".3" stop-color="#fbfcfd"/><stop offset=".75" stop-color="#eef0f3"/><stop offset="1" stop-color="#b9bfc8"/></linearGradient>
+<linearGradient id="gWhiteV" y1="0" y2="1" x1="0" x2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9ced6"/></linearGradient>
+<linearGradient id="gMetal" x1="0" x2="1"><stop offset="0" stop-color="#7d848f"/><stop offset=".4" stop-color="#eef1f4"/><stop offset="1" stop-color="#6c737e"/></linearGradient>
+<linearGradient id="gDark" x1="0" x2="1"><stop offset="0" stop-color="#121418"/><stop offset=".45" stop-color="#3c424c"/><stop offset="1" stop-color="#0d0f12"/></linearGradient>
+<linearGradient id="gAmber" x1="0" x2="1"><stop offset="0" stop-color="#3b1405"/><stop offset=".35" stop-color="#9a4517"/><stop offset="1" stop-color="#2e0f04"/></linearGradient>
+<linearGradient id="gBlue" x1="0" x2="1"><stop offset="0" stop-color="#0f2c55"/><stop offset=".4" stop-color="#3a7bd0"/><stop offset="1" stop-color="#0c2345"/></linearGradient>
+<linearGradient id="gGreen" x1="0" x2="1"><stop offset="0" stop-color="#0f3d2a"/><stop offset=".4" stop-color="#2f9d6a"/><stop offset="1" stop-color="#0b2d1f"/></linearGradient>
+<linearGradient id="gWood" x1="0" x2="1"><stop offset="0" stop-color="#b88a55"/><stop offset=".5" stop-color="#ecd0a2"/><stop offset="1" stop-color="#a87a47"/></linearGradient>
+<linearGradient id="gRed" x1="0" x2="1"><stop offset="0" stop-color="#7d0f12"/><stop offset=".45" stop-color="#e2452f"/><stop offset="1" stop-color="#6a0c0f"/></linearGradient>
+<radialGradient id="gRotor"><stop offset="0" stop-color="#9aa2ad"/><stop offset=".7" stop-color="#4a515b"/><stop offset="1" stop-color="#1b1e23"/></radialGradient>
+</defs></svg>
+<div id="root"></div>
+<script>
+(function(){
+  var l='kk';
+  try{l=localStorage.getItem('gen-lang')||l}catch(e){}
+  try{var m=/gen-lang:(kk|ru|en)/.exec(window.name||'');if(m)l=m[1]}catch(e){}
+  if(!/^(kk|ru|en)$/.test(l))l='kk';
+  window.LANG=l;document.documentElement.lang=l;
+  if(l!=='kk')document.title=l==='ru'?'Генетика: виртуальная лаборатория':'Genetics: virtual laboratory';
+  var d=l==='kk'?'':'i18n/'+l+'/',s='';
+  ['lab.js','express.js','karyotype.js','pcr.js','pedigree.js','fish.js','biochem.js'].forEach(function(f){s+='<script src="'+d+f+'"><\/script>'});
+  s+='<script>LAB.start()<\/script><script src="'+d+'video.js"><\/script><script src="lang.js"><\/script>';
+  document.write(s);
+})();
+</script>
+</body>
+</html>

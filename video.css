@@ -1,0 +1,37 @@
+/* түсіндірме видеолар */
+.vgrp{gap:10px}
+.vbtn{display:inline-flex;align-items:center;gap:9px;border-color:color-mix(in srgb,var(--mc) 65%,transparent);background:color-mix(in srgb,var(--mc) 16%,transparent)}
+.vbtn:hover{background:color-mix(in srgb,var(--mc) 30%,transparent)}
+.vbtn svg{width:14px;height:14px;flex:none;color:var(--mc)}
+.vbtn small{font:500 13px var(--bf);color:var(--mut)}
+.vbtn:focus-visible,.vchip:focus-visible,.vtr button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.vcard{position:relative;display:flex}
+.vcard>.mod{flex:1}
+.vchip{position:absolute;top:24px;right:24px;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 12px;border-radius:999px;border:0;background:rgba(11,14,36,.82);color:var(--tx);font:600 14px var(--bf);cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 0 0 1px var(--ln2);transition:background .15s,box-shadow .15s}
+.vchip:hover{background:#0b0e24;box-shadow:0 0 0 1px var(--mc)}
+.vchip svg{width:12px;height:12px;color:var(--mc)}
+.vmodal{position:fixed;inset:0;z-index:70;background:rgba(9,11,30,.96);overflow:auto;padding:24px max(3vw,16px);display:flex;animation:vin .2s ease-out}
+@keyframes vin{from{opacity:0}}
+.vbox{width:min(1280px,100%);margin:auto}
+.vhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}
+.vnum{font:500 14px var(--bf);color:var(--mc)}
+.vhead h2{margin:6px 0 0;font-size:clamp(20px,2.4vw,30px)}
+.vx{width:44px;padding:0;flex:none;font-size:18px}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px}
+.vplayer{background:#000;border-radius:var(--r3);overflow:hidden;box-shadow:0 0 0 1px var(--ln),0 30px 60px -20px rgba(0,0,0,.7);aspect-ratio:16/9;align-self:start}
+.vplayer video{width:100%;height:100%;display:block}
+.vtr{height:0;min-height:100%;display:flex;flex-direction:column;background:var(--srf);border:1px solid var(--ln);border-radius:var(--r3);padding:14px 8px 8px}
+.vtrh{font:500 13px var(--bf);color:var(--mut);padding:0 10px 10px}
+.vtr ol{list-style:none;margin:0;padding:0;flex:1;min-height:0;overflow:auto;position:relative;scroll-behavior:smooth}
+.vtr button{display:grid;grid-template-columns:40px 1fr;gap:6px;width:100%;text-align:left;font:15px/1.4 var(--bf);color:var(--mut);background:none;border:0;border-radius:10px;padding:7px 10px;cursor:pointer}
+.vtr button span{font:500 12px/1.7 var(--mf);color:var(--dim)}
+.vtr button:hover{background:rgba(255,255,255,.06);color:var(--tx)}
+.vtr button.on{background:color-mix(in srgb,var(--mc) 20%,transparent);color:var(--tx)}
+.vtr button.on span{color:var(--mc)}
+.vfoot{margin-top:16px;display:flex;justify-content:flex-end;gap:10px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+@media(max-width:1000px){.vgrid{grid-template-columns:minmax(0,1fr)}.vtr{height:auto;min-height:0}.vtr ol{max-height:260px}}
+@media(max-width:600px){.vbtn span{display:none}.vchip{top:22px;right:22px}.vmodal{padding:14px 10px}}
+@media(prefers-reduced-motion:reduce){.vtr ol{scroll-behavior:auto}.vmodal{animation:none}}
+.vnote2{margin:0 auto 0 0;align-self:center;color:var(--mut);font-size:14px;max-width:60ch}
+.vfoot{flex-wrap:wrap}
