@@ -30,7 +30,7 @@ let s,cs,field=[],chan={b:1,r:1,g:1},size=500,selN=null;
 const next=()=>'Следующий шаг: '+LAB.lc(STEPS[Math.min(s.k,8)])+'.';
 function slideSvg(){
   let v=L.slide({dots:s.k>=7?'#5b7cff':'#c9b8d2',fill:s.k>=7?'#2a3cff':s.k>=3?'#b77ce0':0,op:s.k>=7?.35:.25});
-  if(s.k>=4)v=v.replace('</svg>','<rect x="120" y="26" width="164" height="68" rx="2" fill="rgba(230,245,255,.18)" stroke="#e8f4ff" stroke-width="1.5"/></svg>');
+  if(s.k===4||s.k===5)v=v.replace('</svg>','<rect x="120" y="26" width="164" height="68" rx="2" fill="rgba(230,245,255,.18)" stroke="#e8f4ff" stroke-width="1.5"/></svg>');
   return v;
 }
 const M={
@@ -65,10 +65,10 @@ const M={
     if(k>4)return L.msg('Гибридизация уже завершена. '+next());
     s.inH=1;$('#aDisp').textContent='75 °C';$('#aLed').setAttribute('fill','#ff9a5c');
     L.msg('Денатурация: при 75 °C двойные цепи и препарата, и зонда расходятся…');
-    return L.later(1600,'денатурация',()=>{$('#aDisp').textContent='37 °C';$('#aLed').setAttribute('fill','#5fd49c');L.msg('Гибридизация: при 37 °C зонд присоединяется к комплементарному участку (всю ночь, время ускорено)…');
-      L.later(2200,'гибридизация',()=>{s.inH=0;s.k=5;$('#aDisp').textContent='ГОТОВ';$('#aLed').setAttribute('fill','#59616c');L.msg('Гибридизация завершена. Снимите покровное стекло и отмойте несвязавшийся зонд.','ok')})});
+    L.mol.fish('den',4400);return L.later(4400,'денатурация',()=>{$('#aDisp').textContent='37 °C';$('#aLed').setAttribute('fill','#5fd49c');L.msg('Гибридизация: при 37 °C зонд присоединяется к комплементарному участку (всю ночь, время ускорено)…');
+      L.mol.fish('hyb',6000);L.later(6000,'гибридизация',()=>{s.inH=0;s.k=5;$('#aDisp').textContent='ГОТОВ';$('#aLed').setAttribute('fill','#59616c');L.msg('Гибридизация завершена. Снимите покровное стекло и отмойте несвязавшийся зонд.','ok')})});
   case 'wash>sample': {const e=once(5,k<4?'Отмывать нечего: зонд ещё не гибридизован.':'Сначала нужно провести гибридизацию.');if(e!==null)return e;
-    L.msg('Препарат промывается в растворе при 72 °C…');return L.later(1600,'отмывка',()=>{s.k=6;L.msg('Несвязавшийся зонд отмыт, фон будет чистым. Теперь окрасьте ядра синим флуоресцентным красителем.','ok')})}
+    L.msg('Препарат промывается в растворе при 72 °C…');L.mol.fish('wash',5200,1350);return L.later(5200,'отмывка',()=>{s.k=6;L.msg('Несвязавшийся зонд отмыт, фон будет чистым. Теперь окрасьте ядра синим флуоресцентным красителем.','ok')})}
   case 'dapi>sample': {const e=once(6,'Если не отмыть несвязавшийся зонд, фон будет светиться и сигналы различить не удастся.');if(e!==null)return e;
     s.k=7;return L.msg('Ядра окрашены DAPI в синий цвет. Перенесите препарат к флуоресцентному микроскопу.','ok')}
   case 'sample>scope':

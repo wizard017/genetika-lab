@@ -30,7 +30,7 @@ let s,cs,field=[],chan={b:1,r:1,g:1},size=500,selN=null;
 const next=()=>'Келесі қадам: '+LAB.lc(STEPS[Math.min(s.k,8)])+'.';
 function slideSvg(){
   let v=L.slide({dots:s.k>=7?'#5b7cff':'#c9b8d2',fill:s.k>=7?'#2a3cff':s.k>=3?'#b77ce0':0,op:s.k>=7?.35:.25});
-  if(s.k>=4)v=v.replace('</svg>','<rect x="120" y="26" width="164" height="68" rx="2" fill="rgba(230,245,255,.18)" stroke="#e8f4ff" stroke-width="1.5"/></svg>');
+  if(s.k===4||s.k===5)v=v.replace('</svg>','<rect x="120" y="26" width="164" height="68" rx="2" fill="rgba(230,245,255,.18)" stroke="#e8f4ff" stroke-width="1.5"/></svg>');
   return v;
 }
 const M={
@@ -65,10 +65,10 @@ const M={
     if(k>4)return L.msg('Гибридизация аяқталған. '+next());
     s.inH=1;$('#aDisp').textContent='75 °C';$('#aLed').setAttribute('fill','#ff9a5c');
     L.msg('Денатурация: 75 °C-та препараттың да, зондтың да қос тізбегі ажырауда…');
-    return L.later(1600,'денатурация',()=>{$('#aDisp').textContent='37 °C';$('#aLed').setAttribute('fill','#5fd49c');L.msg('Гибридизация: 37 °C-та зонд комплементарлы аймаққа қосылуда (түні бойы, уақыт жеделдетілген)…');
-      L.later(2200,'гибридизация',()=>{s.inH=0;s.k=5;$('#aDisp').textContent='ДАЙЫН';$('#aLed').setAttribute('fill','#59616c');L.msg('Гибридизация аяқталды. Жабын шыныны алып, байланыспаған зондты жуыңыз.','ok')})});
+    L.mol.fish('den',4400);return L.later(4400,'денатурация',()=>{$('#aDisp').textContent='37 °C';$('#aLed').setAttribute('fill','#5fd49c');L.msg('Гибридизация: 37 °C-та зонд комплементарлы аймаққа қосылуда (түні бойы, уақыт жеделдетілген)…');
+      L.mol.fish('hyb',6000);L.later(6000,'гибридизация',()=>{s.inH=0;s.k=5;$('#aDisp').textContent='ДАЙЫН';$('#aLed').setAttribute('fill','#59616c');L.msg('Гибридизация аяқталды. Жабын шыныны алып, байланыспаған зондты жуыңыз.','ok')})});
   case 'wash>sample': {const e=once(5,k<4?'Жуатын ештеңе жоқ: зонд әлі гибридизацияланбаған.':'Алдымен гибридизация жүргізу керек.');if(e!==null)return e;
-    L.msg('Препарат 72 °C-тағы жуу ерітіндісінде шайылуда…');return L.later(1600,'жуылуда',()=>{s.k=6;L.msg('Байланыспаған зонд жуылды, фон таза болады. Енді ядроларды көк флуоресценттік бояғышпен бояңыз.','ok')})}
+    L.msg('Препарат 72 °C-тағы жуу ерітіндісінде шайылуда…');L.mol.fish('wash',5200,1350);return L.later(5200,'жуылуда',()=>{s.k=6;L.msg('Байланыспаған зонд жуылды, фон таза болады. Енді ядроларды көк флуоресценттік бояғышпен бояңыз.','ok')})}
   case 'dapi>sample': {const e=once(6,'Байланыспаған зонд жуылмаса, фон жарқырап, сигналдарды ажырату мүмкін болмайды.');if(e!==null)return e;
     s.k=7;return L.msg('Ядролар диамидинофенилиндолмен көк түске боялды. Препаратты флуоресценттік микроскопқа апарыңыз.','ok')}
   case 'sample>scope':

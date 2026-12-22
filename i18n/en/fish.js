@@ -30,7 +30,7 @@ let s,cs,field=[],chan={b:1,r:1,g:1},size=500,selN=null;
 const next=()=>'Next step: '+LAB.lc(STEPS[Math.min(s.k,8)])+'.';
 function slideSvg(){
   let v=L.slide({dots:s.k>=7?'#5b7cff':'#c9b8d2',fill:s.k>=7?'#2a3cff':s.k>=3?'#b77ce0':0,op:s.k>=7?.35:.25});
-  if(s.k>=4)v=v.replace('</svg>','<rect x="120" y="26" width="164" height="68" rx="2" fill="rgba(230,245,255,.18)" stroke="#e8f4ff" stroke-width="1.5"/></svg>');
+  if(s.k===4||s.k===5)v=v.replace('</svg>','<rect x="120" y="26" width="164" height="68" rx="2" fill="rgba(230,245,255,.18)" stroke="#e8f4ff" stroke-width="1.5"/></svg>');
   return v;
 }
 const M={
@@ -65,10 +65,10 @@ const M={
     if(k>4)return L.msg('Hybridization is already finished. '+next());
     s.inH=1;$('#aDisp').textContent='75 °C';$('#aLed').setAttribute('fill','#ff9a5c');
     L.msg('Denaturation: at 75 °C the double strands of both slide and probe separate…');
-    return L.later(1600,'denaturing',()=>{$('#aDisp').textContent='37 °C';$('#aLed').setAttribute('fill','#5fd49c');L.msg('Hybridization: at 37 °C the probe binds to its complementary region (overnight, time sped up)…');
-      L.later(2200,'hybridizing',()=>{s.inH=0;s.k=5;$('#aDisp').textContent='READY';$('#aLed').setAttribute('fill','#59616c');L.msg('Hybridization finished. Remove the coverslip and wash off the unbound probe.','ok')})});
+    L.mol.fish('den',4400);return L.later(4400,'denaturing',()=>{$('#aDisp').textContent='37 °C';$('#aLed').setAttribute('fill','#5fd49c');L.msg('Hybridization: at 37 °C the probe binds to its complementary region (overnight, time sped up)…');
+      L.mol.fish('hyb',6000);L.later(6000,'hybridizing',()=>{s.inH=0;s.k=5;$('#aDisp').textContent='READY';$('#aLed').setAttribute('fill','#59616c');L.msg('Hybridization finished. Remove the coverslip and wash off the unbound probe.','ok')})});
   case 'wash>sample': {const e=once(5,k<4?'There is nothing to wash: the probe has not hybridized yet.':'Hybridization has to come first.');if(e!==null)return e;
-    L.msg('The slide is being washed in buffer at 72 °C…');return L.later(1600,'washing',()=>{s.k=6;L.msg('Unbound probe washed off, so the background will be clean. Now stain the nuclei with the blue fluorescent dye.','ok')})}
+    L.msg('The slide is being washed in buffer at 72 °C…');L.mol.fish('wash',5200,1350);return L.later(5200,'washing',()=>{s.k=6;L.msg('Unbound probe washed off, so the background will be clean. Now stain the nuclei with the blue fluorescent dye.','ok')})}
   case 'dapi>sample': {const e=once(6,'If unbound probe is not washed off, the background glows and the signals cannot be told apart.');if(e!==null)return e;
     s.k=7;return L.msg('The nuclei are stained blue with DAPI. Take the slide to the fluorescence microscope.','ok')}
   case 'sample>scope':

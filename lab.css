@@ -84,8 +84,6 @@ select.btn{min-height:40px;font-size:16px;border-radius:var(--r1);padding:0 12px
 .sel .card,.stage.sel{border-color:var(--warn)!important;background:rgba(255,209,102,.08)!important}
 .ghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;opacity:.95;filter:drop-shadow(0 14px 16px rgba(0,0,0,.55))}
 .ghost svg{width:100%;height:100%}
-.spin{animation:spin .22s linear infinite;transform-box:fill-box;transform-origin:center}
-@keyframes spin{to{transform:rotate(360deg)}}
 .wob{animation:wob .1s 8 alternate}@keyframes wob{to{transform:translateX(5px) rotate(1.2deg)}}
 .glow{animation:glow 1s ease-in-out infinite alternate}@keyframes glow{to{filter:drop-shadow(0 0 10px var(--warn))}}
 
@@ -181,7 +179,7 @@ select.btn{min-height:40px;font-size:16px;border-radius:var(--r1);padding:0 12px
 .cases{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .it .tag{max-width:100%;overflow-wrap:anywhere;hyphens:manual}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin{animation-duration:2s}.wob,.glow,.kband{animation:none}.mod,.btn,.card{transition:none}.mod:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wob,.glow,.kband{animation:none}.mod,.btn,.card{transition:none}.mod:hover{transform:none}}
 @media(max-width:1000px){
   .hero{grid-template-columns:minmax(0,1fr)}.kslide{transform:none;max-width:560px}
   .mods{grid-template-columns:repeat(2,minmax(0,1fr))}.how{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -198,3 +196,23 @@ select.btn{min-height:40px;font-size:16px;border-radius:var(--r1);padding:0 12px
 .lsw button[aria-pressed=true]{background:var(--tx);color:#0f1330}
 .lsw button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(max-width:600px){.lsw button{min-width:40px;padding:0 8px}}
+
+/* ---------- анимациялар (anim.js) ---------- */
+.fx{position:absolute;left:0;top:0;width:100%;height:0;z-index:31;pointer-events:none}
+.fx svg{position:absolute;overflow:visible;filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))}
+.fx i{position:absolute;width:11px;height:14px;margin:-7px 0 0 -5.5px;border-radius:55% 55% 50% 50%/70% 70% 40% 40%;box-shadow:inset 2px 2px 2px rgba(255,255,255,.55)}
+.uvbg{animation:uvin .7s ease-out both}.uvb{animation:uvin 1.5s .45s ease-out both}
+@keyframes uvin{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.uvbg,.uvb{animation:none}}
+
+/* ---------- молекулалық көрініс (mol.js) ---------- */
+.molgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px}
+.molgrid .gelbox{display:flex;flex-direction:column;justify-content:center}
+.mol{width:100%;max-width:640px;margin:0 auto;text-align:center}
+.mol svg,.stage .mol svg{display:block;width:100%;max-width:100%;max-height:none;height:auto;filter:none;font-family:var(--bf)}
+.stage .mol{max-width:560px;background:#0a0d25;border:1px solid var(--ln);border-radius:var(--r2);padding:12px 14px}
+.mcap{min-height:4.6em;font-size:15px;line-height:1.4;color:var(--tx);padding:6px 8px 0}
+.mcap b{display:block;font:600 15px/1.4 var(--bf);color:var(--warn)}
+.mlg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:13px;color:var(--mut)}
+.mlg span{display:inline-flex;align-items:center;gap:6px}.mlg i{width:16px;height:5px;border-radius:3px}
+@media(max-width:1000px){.molgrid{grid-template-columns:minmax(0,1fr)}}
