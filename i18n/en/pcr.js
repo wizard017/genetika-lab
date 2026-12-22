@@ -95,14 +95,12 @@ function openAmp(){
   const prof=()=>{const v=['den','ann','ext'].map(i=>+$('#'+i).value||25);const y=t=>180-(t-20)/80*160;
     let p=`M10 ${y(25)}`,x=10;for(let c=0;c<3;c++){[[v[0],50],[v[1],50],[v[2],50]].forEach(([t,w])=>{p+=` L${x+8} ${y(t)} L${x+w} ${y(t)}`;x+=w})}
     $('#prof').innerHTML=`<g stroke="rgba(255,255,255,.1)">${[20,40,60,80,100].map(t=>`<line x1="0" x2="600" y1="${y(t)}" y2="${y(t)}"/>`).join('')}</g>${[95,72,58,40].map(t=>`<text x="590" y="${y(t)-4}" text-anchor="end" font-size="11" fill="#6f7a96">${t} °C</text>`).join('')}<path d="${p}" fill="none" stroke="#ff9a5c" stroke-width="3"/><text x="10" y="196" font-size="11" fill="#6f7a96">First 3 cycles</text>`};
-  $$('.prog select').forEach(x=>x.onchange=prof);prof();
+  $$('.prog select').forEach(x=>x.onchange=prof);prof();L.mol.setup();
   $('#run').onclick=()=>{
     const v={den:+$('#den').value,ann:+$('#ann').value,ext:+$('#ext').value,cyc:+$('#cyc').value};
     if(!v.den||!v.ann||!v.ext||!v.cyc)return $('#amsg').innerHTML='<span style="color:var(--err)">Choose all the settings.</span>';
     $('#run').disabled=true;$('#close').disabled=true;$('#aDisp').textContent=v.den+' °C';$('#aLed').setAttribute('fill','#5fd49c');
-    let c=0;const g=L.gen,t=setInterval(()=>{if(g!==L.gen)return clearInterval(t);c++;$('#cy').textContent=c;
-      const ok=v.den===95&&v.ann!==95&&v.ext!==95,n=ok?2**c:1;$('#cp').textContent=n>=1e9?(n/1e9).toLocaleString(LAB.loc,{maximumFractionDigits:1})+' billion':n>=1e6?(n/1e6).toLocaleString(LAB.loc,{maximumFractionDigits:1})+' million':n.toLocaleString(LAB.loc);
-      if(c>=v.cyc){clearInterval(t);finishAmp(v)}},Math.max(25,2400/v.cyc));
+    L.mol.pcr({v,mix:s.mix,tick:(c,ok)=>{$('#cy').textContent=c;const n=ok?2**c:s.mix.has('tmpl')?1:0;$('#cp').textContent=n>=1e9?(n/1e9).toLocaleString(LAB.loc,{maximumFractionDigits:1})+' billion':n>=1e6?(n/1e6).toLocaleString(LAB.loc,{maximumFractionDigits:1})+' million':n.toLocaleString(LAB.loc);},done:()=>finishAmp(v)});
   };
 }
 function finishAmp(v){

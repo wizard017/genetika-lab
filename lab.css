@@ -204,3 +204,15 @@ select.btn{min-height:40px;font-size:16px;border-radius:var(--r1);padding:0 12px
 .uvbg{animation:uvin .7s ease-out both}.uvb{animation:uvin 1.5s .45s ease-out both}
 @keyframes uvin{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.uvbg,.uvb{animation:none}}
+
+/* ---------- молекулалық көрініс (mol.js) ---------- */
+.molgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px}
+.molgrid .gelbox{display:flex;flex-direction:column;justify-content:center}
+.mol{width:100%;max-width:640px;margin:0 auto;text-align:center}
+.mol svg,.stage .mol svg{display:block;width:100%;max-width:100%;max-height:none;height:auto;filter:none;font-family:var(--bf)}
+.stage .mol{max-width:560px;background:#0a0d25;border:1px solid var(--ln);border-radius:var(--r2);padding:12px 14px}
+.mcap{min-height:4.6em;font-size:15px;line-height:1.4;color:var(--tx);padding:6px 8px 0}
+.mcap b{display:block;font:600 15px/1.4 var(--bf);color:var(--warn)}
+.mlg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:13px;color:var(--mut)}
+.mlg span{display:inline-flex;align-items:center;gap:6px}.mlg i{width:16px;height:5px;border-radius:3px}
+@media(max-width:1000px){.molgrid{grid-template-columns:minmax(0,1fr)}}
