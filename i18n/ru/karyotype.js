@@ -5,6 +5,9 @@ const LEN={1:248,2:242,3:198,4:190,5:181,6:171,7:159,8:145,9:138,10:134,11:135,1
 const CI={1:.49,2:.39,3:.46,4:.28,5:.27,6:.39,7:.38,8:.32,9:.34,10:.30,11:.39,12:.27,13:.14,14:.15,15:.16,16:.41,17:.30,18:.23,19:.46,20:.44,21:.25,22:.27,X:.39,Y:.22};
 const ACRO=new Set(['13','14','15','21','22']);
 const NAMES=[...Array(22)].map((_,i)=>String(i+1)).concat(['X','Y']);
+/* Denver groups; the sex pair is shown separately (X belongs to C, Y to G) */
+const GROUPS=[['A',['1','2','3']],['B',['4','5']],['C',['6','7','8','9','10','11','12']],['D',['13','14','15']],['E',['16','17','18']],['F',['19','20']],['G',['21','22']],['',['X','Y']]];
+const GINFO=[['A', '1–3', 'крупные: 1 и 3 метацентрические, 2 субметацентрическая'], ['B', '4–5', 'крупные субметацентрические'], ['C', '6–12, X', 'средние, в основном субметацентрические'], ['D', '13–15', 'средние акроцентрические, со спутниками'], ['E', '16–18', 'короткие: 16 метацентрическая, 17 и 18 субметацентрические'], ['F', '19–20', 'короткие метацентрические'], ['G', '21–22, Y', 'самые короткие акроцентрические; у Y спутников нет']];
 const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const MODEL={};
 NAMES.forEach((n,i)=>{const g=rng(i*977+13),b=[];let t=.03,dark=false;while(t<.97){const w=.03+g()*.07;b.push([t,Math.min(.97,t+w),dark?.5+g()*.45:0]);t+=w;dark=!dark}MODEL[n]={n,L:LEN[n],ci:CI[n],b:b.filter(x=>x[2])}});
@@ -217,7 +220,8 @@ function karyogram(full){
   kg.pool.sort(()=>Math.random()-.5);
   L.modal(`<h2>Кариограмма</h2><p class="note" style="max-width:70ch">Перетащите хромосомы снизу к их паре или нажмите сначала на хромосому, затем на ячейку. Смотрите на длину, положение центромеры и полосы. У акроцентрических хромосом (13–15, 21, 22) на коротком плече есть спутники.</p>
    <label class="chk"><input type="checkbox" id="full" ${full?'checked':''}> Полный режим: расставлю все хромосомы сам</label>
-   <div class="kg" id="kg">${NAMES.map((n,i)=>`<div class="slot${i>=12?' small':''}" data-slot="${n}" tabindex="0" role="button" aria-label="${n}-я ячейка"><div class="ch"></div><div class="n">${n}</div></div>`).join('')}</div>
+   <div class="kg" id="kg">${GROUPS.map(([g,ns],gi)=>`<div class="kgrp" role="group" aria-label="${g?`Группа ${g}`:'Половые'}" style="--n:${ns.length}"><div class="gh">${g||'Половые'}</div><div class="gs">${ns.map(n=>`<div class="slot${gi>2?' small':''}" data-slot="${n}" tabindex="0" role="button" aria-label="${n}-я ячейка"><div class="ch"></div><div class="n">${n}${g?'':`<small>${n==='X'?'C':'G'} группа</small>`}</div></div>`).join('')}</div></div>`).join('')}</div>
+   <details class="ginfo"><summary>Группы по Денверской классификации</summary><ul>${GINFO.map(([g,r,d])=>`<li><b>${g}</b> <span>${r}</span> ${d}</li>`).join('')}</ul><p>По размеру X-хромосома относится к группе C, а Y-хромосома к группе G, но в кариограмме половую пару располагают отдельно.</p></details>
    <div class="pool" id="pool" aria-label="Нерасставленные хромосомы"></div>
    <p class="stat" id="kmsg"></p>
    <div id="form" hidden><h3>Формула кариотипа</h3><div class="formula">
